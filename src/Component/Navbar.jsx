@@ -8,11 +8,12 @@ import { MdOutlineKeyboardArrowRight } from "react-icons/md";
 import { ImCross } from "react-icons/im";
 
 const Navbar = () => {
-  const [data, setdata] = useState(true);
+  const [data, setdata] = useState(true)
+  const [dark ,setdark] = useState(true)
 
   return (
     <>
-      <div className=" flex justify-around bg-[#F7F3E9] gap-5 items-center">
+      <div className={`flex justify-around ${dark ? "bg-[#F7F3E9]" : "bg-gray-800"} gap-5 items-center`}>
         <div className="h-24 w-24 ">
           <img src="/RetroRouteCo.png" alt="" />
         </div>
@@ -20,7 +21,11 @@ const Navbar = () => {
         <div className=" hidden sm:block">
           <div className="flex justify-between border border-gray-500 rounded-full px-28 items-center text-center">
             <div className="">
-              <input className="bg-[#F7F3E9]" type="text" placeholder="Search product" />
+              <input
+                className="bg-transparent"
+                type="text"
+                placeholder="Search product"
+              />
             </div>
 
             <div className="text-white relative left-28  bg-[#F97316] border border-[#F97316] rounded-full  p-2 ">
@@ -29,7 +34,7 @@ const Navbar = () => {
           </div>
         </div>
 
-        <div className=" flex gap-5  items-center ">
+        <div className={`flex gap-5  items-center ${dark ? "text-black" :"text-white"}  `}>
           <CiHeart size={25} className="hidden sm:block" />
           <FiShoppingCart size={25} />
 
@@ -37,11 +42,13 @@ const Navbar = () => {
             <CiUser size={15} />
             <div className="hidden sm:block">login</div>
           </div>
+          <div onClick={()=> setdark(!dark)} className=" flex items-center text-center bg-[#F97316] rounded-3xl px-3 py-2">
+            <div className="hidden sm:block">dark mode</div>
+          </div>
+
           <div className={`sm:hidden block`}>
-            
             <button onClick={() => setdata(!data)}>
-                {data ?  <CiMenuBurger size={25} /> : <ImCross size={25}/>}
-             
+              {data ? <CiMenuBurger size={25} /> : <ImCross size={25} />}
             </button>
           </div>
         </div>

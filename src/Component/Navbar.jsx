@@ -20,7 +20,7 @@ const Navbar = () => {
         <div className=" hidden sm:block">
           <div className="flex justify-between border border-gray-500 rounded-full px-28 items-center text-center">
             <div className="">
-              <input type="text" placeholder="Search product, categories..." />
+              <input className="bg-[#F7F3E9]" type="text" placeholder="Search product" />
             </div>
 
             <div className="text-white relative left-28  bg-[#F97316] border border-[#F97316] rounded-full  p-2 ">
